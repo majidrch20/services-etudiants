@@ -1,11 +1,13 @@
 <?php
 
 use App\Http\Controllers\AdminSessionController;
+use App\Http\Controllers\DemandeEtudianteController;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', function () {
-    return view('welcome');
-});
+Route::view('/', 'etudiant.accueil')->name('accueil');
+Route::get('/demandes/nouvelle', [DemandeEtudianteController::class, 'create'])->name('demandes.create');
+Route::post('/demandes', [DemandeEtudianteController::class, 'store'])->middleware('throttle:depot-demande')->name('demandes.store');
+Route::get('/demandes/confirmation', [DemandeEtudianteController::class, 'confirmation'])->name('demandes.confirmation');
 
 Route::prefix('admin')->name('admin.')->group(function (): void {
     Route::middleware('guest:admin')->group(function (): void {

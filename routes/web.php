@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\AdminDashboardController;
 use App\Http\Controllers\AdminSessionController;
 use App\Http\Controllers\DemandeEtudianteController;
 use Illuminate\Support\Facades\Route;
@@ -16,7 +17,7 @@ Route::prefix('admin')->name('admin.')->group(function (): void {
     });
 
     Route::middleware('auth:admin')->group(function (): void {
-        Route::view('/dashboard', 'admin.dashboard')->name('dashboard');
+        Route::get('/dashboard', AdminDashboardController::class)->name('dashboard');
         Route::post('/logout', [AdminSessionController::class, 'destroy'])->name('logout');
     });
 });

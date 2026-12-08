@@ -53,7 +53,7 @@
         <div class="col-xl-8"><section class="dashboard-panel recent-panel"><div class="panel-heading"><div><p class="eyebrow">DERNIÈRE ACTIVITÉ</p><h2>Demandes récentes</h2></div><span class="panel-caption">5 dernières demandes</span></div>
             @if ($demandesRecentes->isEmpty())<div class="recent-empty"><span aria-hidden="true">▤</span><p>Aucune demande pour cette sélection.</p></div>@else
                 <div class="table-responsive"><table class="table recent-table"><thead><tr><th>Référence</th><th>Document</th><th>Déposée le</th><th>Statut</th></tr></thead><tbody>
-                    @foreach ($demandesRecentes as $demande)<tr><td class="reference-cell">{{ $demande->reference }}</td><td>{{ $libellesTypes[$demande->type->value] }}</td><td>{{ $demande->date_depot->format('d/m/Y') }}</td><td><span class="status-badge status-{{ strtolower($demande->statut->value) }}">{{ $libellesStatuts[$demande->statut->value] }}</span></td></tr>@endforeach
+                    @foreach ($demandesRecentes as $demande)<tr><td class="reference-cell"><a href="{{ route('admin.demandes.show', $demande) }}">{{ $demande->reference }}</a></td><td>{{ $libellesTypes[$demande->type->value] }}</td><td>{{ $demande->date_depot->format('d/m/Y') }}</td><td><span class="status-badge status-{{ strtolower($demande->statut->value) }}">{{ $libellesStatuts[$demande->statut->value] }}</span></td></tr>@endforeach
                 </tbody></table></div>
             @endif
         </section></div>

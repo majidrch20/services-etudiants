@@ -1,5 +1,13 @@
 import 'bootstrap/js/dist/offcanvas';
 
+document.querySelectorAll('[data-confirm-refus]').forEach((form) => {
+    form.addEventListener('submit', (event) => {
+        if (!window.confirm('Confirmer le refus de cette demande ? Cette décision ne pourra pas être modifiée.')) {
+            event.preventDefault();
+        }
+    });
+});
+
 const statusCanvas = document.querySelector('#statusChart');
 const typesCanvas = document.querySelector('#typesChart');
 

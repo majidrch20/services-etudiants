@@ -4,8 +4,8 @@
 </div>
 <p class="nav-heading">ESPACE DE TRAVAIL</p>
 <nav class="admin-nav" aria-label="Navigation administrative">
-    <a class="admin-nav-link active" href="{{ route('admin.dashboard') }}" aria-current="page"><span class="nav-icon" aria-hidden="true">&#9671;</span> Tableau de bord</a>
-    <span class="admin-nav-link nav-unavailable" aria-disabled="true"><span class="nav-icon" aria-hidden="true">&#9671;</span> Demandes</span>
+    <a class="admin-nav-link {{ request()->routeIs('admin.dashboard') ? 'active' : '' }}" href="{{ route('admin.dashboard') }}" @if(request()->routeIs('admin.dashboard')) aria-current="page" @endif><span class="nav-icon" aria-hidden="true">&#9671;</span> Tableau de bord</a>
+    <a class="admin-nav-link {{ request()->routeIs('admin.demandes.*') ? 'active' : '' }}" href="{{ route('admin.demandes.index') }}" @if(request()->routeIs('admin.demandes.*')) aria-current="page" @endif><span class="nav-icon" aria-hidden="true">&#9671;</span> Demandes</a>
     <span class="admin-nav-link nav-unavailable" aria-disabled="true"><span class="nav-icon" aria-hidden="true">&#9671;</span> Historique</span>
     <span class="admin-nav-link nav-unavailable" aria-disabled="true"><span class="nav-icon" aria-hidden="true">&#9671;</span> Réclamations</span>
 </nav>

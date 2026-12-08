@@ -2,6 +2,10 @@
 
 return [
 
+    'demo_admin' => [
+        'password' => env('DEMO_ADMIN_PASSWORD'),
+    ],
+
     /*
     |--------------------------------------------------------------------------
     | Third Party Services

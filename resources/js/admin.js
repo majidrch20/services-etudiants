@@ -8,6 +8,14 @@ document.querySelectorAll('[data-confirm-refus]').forEach((form) => {
     });
 });
 
+document.querySelectorAll('[data-confirm-acceptation]').forEach((form) => {
+    form.addEventListener('submit', (event) => {
+        if (!window.confirm('Confirmer l’acceptation définitive de cette demande ?')) {
+            event.preventDefault();
+        }
+    });
+});
+
 const statusCanvas = document.querySelector('#statusChart');
 const typesCanvas = document.querySelector('#typesChart');
 

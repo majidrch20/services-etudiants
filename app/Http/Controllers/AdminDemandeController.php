@@ -9,6 +9,7 @@ use App\Models\Inscription;
 use App\Models\Note;
 use App\Models\Notification;
 use App\Models\Reussite;
+use App\Services\GestionDocument;
 use App\StatutDemande;
 use App\TypeDocument;
 use App\TypeNotification;
@@ -59,12 +60,12 @@ class AdminDemandeController extends Controller
         return view('admin.demandes.index', compact('demandes', 'filtres', 'compteurs'));
     }
 
-    public function show(Demande $demande): View
+    public function show(Request $request, Demande $demande, GestionDocument $gestion): View
     {
         $demande->load([
             'etudiant:apogee,nom,prenom,email,filiere,niveau',
             'decideur:id,login',
-            'document:id,demande_id,version,date_generation,date_verification',
+            'document:id,demande_id,chemin_prive,version,date_generation,date_verification,empreinte_sha256,empreinte_verifiee,version_verifiee',
         ]);
 
         $donneesAcademiques = match ($demande->type) {
@@ -74,7 +75,15 @@ class AdminDemandeController extends Controller
             TypeDocument::Convention => collect(),
         };
 
-        return view('admin.demandes.show', compact('demande', 'donneesAcademiques'));
+        $document = $demande->document;
+        $documentDisponible = $gestion->estDisponible($document);
+        $documentVerifie = $documentDisponible && $document->date_verification !== null && $document->version_verifiee === $document->version
+            && is_string($document->empreinte_verifiee) && hash_equals($document->empreinte_sha256, $document->empreinte_verifiee);
+        $telechargement = $request->session()->get('telechargements_pdf.'.$demande->id, []);
+        $documentTelecharge = $documentDisponible && is_array($telechargement) && ($telechargement['version'] ?? null) === $document->version
+            && is_string($telechargement['empreinte'] ?? null) && hash_equals($document->empreinte_sha256, $telechargement['empreinte']);
+
+        return view('admin.demandes.show', compact('demande', 'donneesAcademiques', 'documentDisponible', 'documentVerifie', 'documentTelecharge'));
     }
 
     public function refuser(RefuserDemandeRequest $request, Demande $demande): RedirectResponse

@@ -7,7 +7,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
-#[Fillable(['demande_id', 'chemin_prive', 'version', 'date_generation', 'date_verification'])]
+#[Fillable(['demande_id', 'chemin_prive', 'version', 'date_generation', 'date_verification', 'empreinte_sha256', 'empreinte_verifiee', 'version_verifiee'])]
 class Document extends Model
 {
     use HasFactory;
@@ -20,6 +20,7 @@ class Document extends Model
     {
         return [
             'version' => 'integer',
+            'version_verifiee' => 'integer',
             'date_generation' => 'datetime',
             'date_verification' => 'datetime',
         ];

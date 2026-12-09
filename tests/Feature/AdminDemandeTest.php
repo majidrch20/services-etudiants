@@ -235,7 +235,7 @@ class AdminDemandeTest extends TestCase
         $admin = Administrateur::factory()->create();
         $demande = Demande::factory()->create();
 
-        $this->actingAs($admin, 'admin')->post('/admin/demandes/'.$demande->id.'/accepter')->assertNotFound();
+        $this->actingAs($admin, 'admin')->from(route('admin.demandes.show', $demande))->post(route('admin.demandes.accepter', $demande), ['version' => 1])->assertSessionHasErrors('document');
         $this->assertSame(StatutDemande::EnAttente, $demande->fresh()->statut);
         $this->assertSame(0, Notification::count());
     }

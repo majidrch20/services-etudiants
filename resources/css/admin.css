@@ -984,6 +984,18 @@ body {
 .disabled-actions { display: grid; gap: 9px; }
 .action-disabled, .action-disabled:disabled { border: 1px solid #e5ebf2; background: #f4f6f9; color: #9caab9; font-size: 12px; font-weight: 650; opacity: 1; padding: 10px; text-align: left; }
 .detail-actions small { display: block; margin-top: 15px; color: #9aa8b7; font-size: 10px; line-height: 1.6; }
+.document-state { margin: 0 0 18px; }
+.document-state div { display: flex; justify-content: space-between; gap: 12px; padding: 8px 0; border-bottom: 1px solid #edf1f6; }
+.document-state dt { color: #8a9aad; font-size: 11px; }
+.document-state dd { color: #344d68; font-size: 11px; font-weight: 650; margin: 0; text-align: right; }
+.document-actions { display: grid; gap: 9px; }
+.document-actions form, .document-actions button, .document-actions a { width: 100%; }
+.document-button { border: 1px solid #2868d5; background: #2868d5; color: #fff; font-size: 12px; font-weight: 650; padding: 10px; text-align: left; }
+.document-button:hover, .document-button:focus-visible { background: #1b53af; border-color: #1b53af; color: #fff; }
+.document-button.secondary { border-color: #d7e4f5; background: #f2f7ff; color: #315f9b; }
+.document-button.secondary:hover, .document-button.secondary:focus-visible { background: #e6effc; color: #244d85; }
+.document-button.accept { border-color: #378d72; background: #378d72; }
+.document-button.accept:hover, .document-button.accept:focus-visible { background: #28745d; }
 .detail-refusal h2 { font-size: 16px; font-weight: 700; margin-bottom: 12px; }
 .detail-refusal .form-label { color: #526881; font-size: 11px; font-weight: 700; }
 .required-marker { color: #cc5e6d; }
